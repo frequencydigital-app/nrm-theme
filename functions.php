@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NRM_VERSION', '1.5.9' );
+define( 'NRM_VERSION', '1.6.0' );
 define( 'NRM_DIR', get_template_directory() );
 define( 'NRM_URI', get_template_directory_uri() );
 
@@ -15,6 +15,7 @@ require NRM_DIR . '/inc/gsc.php';
 require NRM_DIR . '/inc/lockups.php';
 require NRM_DIR . '/inc/enquiry.php';
 require NRM_DIR . '/inc/customizer.php';
+require NRM_DIR . '/inc/seo.php';
 require NRM_DIR . '/inc/updater.php';
 
 /**
@@ -77,13 +78,13 @@ add_action( 'wp_head', 'nrm_preload_fonts', 0 );
  * Head: meta description, Open Graph, favicon fallbacks, GA4.
  */
 function nrm_head() {
-	$desc = esc_attr( nrm_option( 'meta_description' ) );
+	$desc = esc_attr( nrm_seo_description() );
 	$og   = nrm_option( 'og_image' ) ?: NRM_URI . '/assets/icons/og-image.png';
 	echo '<meta name="description" content="' . $desc . '">' . "\n";
 	echo '<meta property="og:site_name" content="Now Regional Media">' . "\n";
 	echo '<meta property="og:title" content="' . esc_attr( wp_get_document_title() ) . '">' . "\n";
 	echo '<meta property="og:description" content="' . $desc . '">' . "\n";
-	echo '<meta property="og:url" content="' . esc_url( home_url( '/' ) ) . '">' . "\n";
+	echo '<meta property="og:url" content="' . esc_url( nrm_seo_url() ) . '">' . "\n";
 	echo '<meta property="og:type" content="website">' . "\n";
 	if ( $og ) {
 		echo '<meta property="og:image" content="' . esc_url( $og ) . '">' . "\n";
@@ -111,7 +112,7 @@ add_action( 'wp_head', 'nrm_head', 1 );
  */
 function nrm_document_title( $parts ) {
 	if ( is_front_page() ) {
-		$parts['title']   = 'Now Regional Media: local guides for coastal NSW';
+		$parts['title']   = 'Now Regional Media: local guides and advertising, coastal NSW';
 		$parts['tagline'] = '';
 		$parts['site']    = '';
 	}

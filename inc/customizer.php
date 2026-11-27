@@ -7,7 +7,7 @@ defined( 'ABSPATH' ) || exit;
 
 function nrm_option_defaults() {
 	return array(
-		'meta_description' => "Now Regional Media publishes the Now titles: what's on, where to go and who to call, region by region.",
+		'meta_description' => "Publisher of Port Now, Coffs Now, Northern Rivers Now and Hunter Now. Local guides, business directories and what's on, plus advertising across coastal NSW.",
 		'contact_name'     => 'Mike Breen',
 		'contact_role'     => 'Publisher',
 		'contact_phone'    => '',
