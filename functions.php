@@ -5,7 +5,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NRM_VERSION', '1.6.0' );
+define( 'NRM_VERSION', '1.7.0' );
 define( 'NRM_DIR', get_template_directory() );
 define( 'NRM_URI', get_template_directory_uri() );
 
@@ -16,6 +16,7 @@ require NRM_DIR . '/inc/lockups.php';
 require NRM_DIR . '/inc/enquiry.php';
 require NRM_DIR . '/inc/customizer.php';
 require NRM_DIR . '/inc/seo.php';
+require NRM_DIR . '/inc/pages.php';
 require NRM_DIR . '/inc/updater.php';
 
 /**

@@ -175,6 +175,7 @@ function nrm_get_titles() {
 		}, $facts ) ) );
 		$out[] = array(
 			'id'     => $p->ID,
+			'slug'   => $p->post_name,
 			'label'  => $p->post_title,
 			'name'   => get_post_meta( $p->ID, '_nrm_name', true ) ?: $p->post_title,
 			'region' => get_post_meta( $p->ID, '_nrm_region', true ),

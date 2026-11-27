@@ -4,9 +4,16 @@
 		<div class="site-footer__row">
 			<?php echo nrm_lockup( 'reversed' ); ?>
 			<nav class="footer-nav" aria-label="Footer">
-				<?php foreach ( nrm_nav_items() as $hash => $label ) : ?>
-					<a href="<?php echo esc_url( nrm_anchor( $hash ) ); ?>"><?php echo esc_html( $label ); ?></a>
-				<?php endforeach; ?>
+				<?php $nrm_pages = nrm_pages_nav(); ?>
+				<?php if ( $nrm_pages ) : ?>
+					<?php foreach ( $nrm_pages as $nrm_item ) : ?>
+						<a href="<?php echo esc_url( $nrm_item['url'] ); ?>"><?php echo esc_html( $nrm_item['label'] ); ?></a>
+					<?php endforeach; ?>
+				<?php else : ?>
+					<?php foreach ( nrm_nav_items() as $hash => $label ) : ?>
+						<a href="<?php echo esc_url( nrm_anchor( $hash ) ); ?>"><?php echo esc_html( $label ); ?></a>
+					<?php endforeach; ?>
+				<?php endif; ?>
 			</nav>
 		</div>
 		<nav class="footer-sites" aria-label="Now titles">

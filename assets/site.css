@@ -378,3 +378,19 @@ a.board__row:focus-visible { outline: 3px solid #F4F1EA; outline-offset: -6px; b
 .prose h3 { margin-top: 8px; }
 .prose ul, .prose ol { margin: 0; padding-left: 22px; color: #1F2633; }
 .prose li { margin-bottom: 6px; }
+
+/* Inner pages (1.7.0): rate tables, live-number lists, the stats band and buttons in page content. */
+.prose table { width: 100%; border-collapse: collapse; font-size: 15.5px; line-height: 1.45; }
+.prose th, .prose td { text-align: left; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--nrm-hairline); vertical-align: top; }
+.prose thead th { font-weight: 800; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--nrm-muted); }
+.prose tbody th { font-weight: 700; color: var(--nrm-navy); }
+.prose .btn-row { margin: 6px 0 10px; }
+.prose .btn { align-self: flex-start; }
+.page-stats { margin: 8px 0 10px; }
+.live-facts { font-size: 16px; gap: 12px; }
+@media (max-width: 700px) {
+	.prose table, .prose thead, .prose tbody, .prose tr { display: block; }
+	.prose thead { display: none; }
+	.prose tr { padding: 10px 0; border-bottom: 1px solid var(--nrm-hairline); }
+	.prose th, .prose td { display: block; padding: 2px 0; border-bottom: 0; }
+}

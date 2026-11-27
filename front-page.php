@@ -27,8 +27,8 @@ $live_count = count( array_filter( $titles, fn( $t ) => $t['live'] ) );
 			</ul>
 		<?php endif; ?>
 		<div class="btn-row">
-			<a class="btn btn--primary btn--lg" href="#advertise">Advertise with us</a>
-			<a class="btn btn--secondary btn--lg" href="#partner">Bring Now to your region</a>
+			<a class="btn btn--primary btn--lg" href="<?php echo esc_url( nrm_page_url( 'advertise' ) ?: '#advertise' ); ?>">Advertise with us</a>
+			<a class="btn btn--secondary btn--lg" href="<?php echo esc_url( nrm_page_url( 'partners' ) ?: '#partner' ); ?>">Bring Now to your region</a>
 		</div>
 	</div>
 	<div class="board" aria-label="The Now titles and their status">
@@ -114,12 +114,20 @@ $live_count = count( array_filter( $titles, fn( $t ) => $t['live'] ) );
 		<h2 id="advertise-heading">Reach locals in one region or along the coast.</h2>
 		<p>Book one title or several. The media kit has formats, audiences and rates.</p>
 		<div class="btn-row">
-			<?php if ( $kit ) : ?>
+			<?php $nrm_rates = nrm_page_url( 'media-kit' ); ?>
+			<?php if ( $nrm_rates ) : ?>
+				<a class="btn btn--primary" href="<?php echo esc_url( $nrm_rates ); ?>">Rates and media kit</a>
+			<?php elseif ( $kit ) : ?>
 				<a class="btn btn--primary" href="<?php echo esc_url( $kit ); ?>">Get the media kit</a>
 			<?php else : ?>
 				<a class="btn btn--primary" href="#contact" data-enquiry="advertising">Get the media kit</a>
 			<?php endif; ?>
-			<a class="btn btn--outline" href="#contact" data-enquiry="advertising">Talk to sales</a>
+			<?php $nrm_contact_adv = nrm_page_url( 'contact', array( 'type' => 'advertising' ) ); ?>
+			<?php if ( $nrm_contact_adv ) : ?>
+				<a class="btn btn--outline" href="<?php echo esc_url( $nrm_contact_adv ); ?>">Talk to sales</a>
+			<?php else : ?>
+				<a class="btn btn--outline" href="#contact" data-enquiry="advertising">Talk to sales</a>
+			<?php endif; ?>
 		</div>
 	</div>
 	<div class="formats">
@@ -139,7 +147,12 @@ $live_count = count( array_filter( $titles, fn( $t ) => $t['live'] ) );
 		</div>
 		<div class="partner__demo">
 			<span class="lk lk--demo" role="img" aria-label="Your region Now" style="--lk-ink:var(--nrm-salt)"><span class="lk__name" aria-hidden="true">Your region</span><?php echo nrm_pill( 'var(--nrm-salt)', 'var(--nrm-navy)' ); ?></span>
-			<a class="btn btn--secondary btn--lg" href="#contact" data-enquiry="partner">Start a conversation</a>
+			<?php $nrm_contact_partner = nrm_page_url( 'contact', array( 'type' => 'partner' ) ); ?>
+			<?php if ( $nrm_contact_partner ) : ?>
+				<a class="btn btn--secondary btn--lg" href="<?php echo esc_url( $nrm_contact_partner ); ?>">Start a conversation</a>
+			<?php else : ?>
+				<a class="btn btn--secondary btn--lg" href="#contact" data-enquiry="partner">Start a conversation</a>
+			<?php endif; ?>
 		</div>
 	</div>
 </section>

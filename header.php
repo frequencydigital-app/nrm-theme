@@ -14,14 +14,21 @@
 			<?php echo nrm_lockup( 'primary' ); ?>
 		</a>
 		<nav class="site-nav" aria-label="Main">
-			<?php foreach ( nrm_nav_items() as $hash => $label ) : ?>
-				<a class="site-nav__link" href="<?php echo esc_url( nrm_anchor( $hash ) ); ?>"><?php echo esc_html( $label ); ?></a>
-			<?php endforeach; ?>
-			<?php $kit = nrm_option( 'media_kit_url' ); ?>
-			<?php if ( $kit ) : ?>
-				<a class="btn btn--primary btn--nav" href="<?php echo esc_url( $kit ); ?>">Get the media kit</a>
+			<?php $nrm_pages = nrm_pages_nav(); ?>
+			<?php if ( $nrm_pages ) : ?>
+				<?php foreach ( $nrm_pages as $nrm_item ) : ?>
+					<a class="site-nav__link" href="<?php echo esc_url( $nrm_item['url'] ); ?>"><?php echo esc_html( $nrm_item['label'] ); ?></a>
+				<?php endforeach; ?>
 			<?php else : ?>
-				<a class="btn btn--primary btn--nav" href="<?php echo esc_url( nrm_anchor( '#contact' ) ); ?>" data-enquiry="advertising">Get the media kit</a>
+				<?php foreach ( nrm_nav_items() as $hash => $label ) : ?>
+					<a class="site-nav__link" href="<?php echo esc_url( nrm_anchor( $hash ) ); ?>"><?php echo esc_html( $label ); ?></a>
+				<?php endforeach; ?>
+				<?php $kit = nrm_option( 'media_kit_url' ); ?>
+				<?php if ( $kit ) : ?>
+					<a class="btn btn--primary btn--nav" href="<?php echo esc_url( $kit ); ?>">Get the media kit</a>
+				<?php else : ?>
+					<a class="btn btn--primary btn--nav" href="<?php echo esc_url( nrm_anchor( '#contact' ) ); ?>" data-enquiry="advertising">Get the media kit</a>
+				<?php endif; ?>
 			<?php endif; ?>
 			<?php $login = nrm_option( 'client_login_url' ); ?>
 			<?php if ( $login ) : ?>

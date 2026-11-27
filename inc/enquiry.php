@@ -63,6 +63,8 @@ function nrm_enquiry_form() {
 		<input type="hidden" name="action" value="nrm_enquiry">
 		<?php wp_nonce_field( 'nrm_enquiry', 'nrm_nonce' ); ?>
 		<input type="hidden" name="nrm_t" value="<?php echo esc_attr( time() ); ?>">
+		<?php // 1.7.0: the form lives on the Contact page as well as the home page, so it says where to return to. ?>
+		<input type="hidden" name="nrm_back" value="<?php echo esc_url( is_page() ? (string) get_permalink() : home_url( '/' ) ); ?>">
 		<p class="enquiry__hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="nrm_website" tabindex="-1" autocomplete="off"></label></p>
 
 		<?php if ( $sent ) : ?>
@@ -119,13 +121,19 @@ function nrm_enquiry_form() {
  */
 function nrm_enquiry_handle() {
 	$back = home_url( '/' );
+	$frag = '#contact';
+	$sent = isset( $_POST['nrm_back'] ) ? wp_validate_redirect( esc_url_raw( wp_unslash( $_POST['nrm_back'] ) ), '' ) : '';
+	if ( $sent && untrailingslashit( $sent ) !== untrailingslashit( home_url( '/' ) ) ) {
+		$back = $sent;
+		$frag = '#enquiry';
+	}
 	if ( ! isset( $_POST['nrm_nonce'] ) || ! wp_verify_nonce( $_POST['nrm_nonce'], 'nrm_enquiry' ) ) {
-		wp_safe_redirect( $back . '?enquiry=error#contact' );
+		wp_safe_redirect( add_query_arg( 'enquiry', 'error', $back ) . $frag );
 		exit;
 	}
 	// Honeypot and a two-second floor.
 	if ( ! empty( $_POST['nrm_website'] ) || ( time() - (int) ( $_POST['nrm_t'] ?? 0 ) ) < 2 ) {
-		wp_safe_redirect( $back . '?enquiry=sent#contact' );
+		wp_safe_redirect( add_query_arg( 'enquiry', 'sent', $back ) . $frag );
 		exit;
 	}
 
@@ -143,7 +151,7 @@ function nrm_enquiry_handle() {
 	);
 
 	if ( ! $data['name'] || ! is_email( $data['email'] ) || ! $data['message'] ) {
-		wp_safe_redirect( $back . '?enquiry=error&type=' . $data['type'] . '#contact' );
+		wp_safe_redirect( add_query_arg( array( 'enquiry' => 'error', 'type' => $data['type'] ), $back ) . $frag );
 		exit;
 	}
 
@@ -186,7 +194,7 @@ function nrm_enquiry_handle() {
 	 */
 	do_action( 'nrm_enquiry_submitted', $data, $id );
 
-	wp_safe_redirect( $back . '?enquiry=sent#contact' );
+	wp_safe_redirect( add_query_arg( 'enquiry', 'sent', $back ) . $frag );
 	exit;
 }
 add_action( 'admin_post_nopriv_nrm_enquiry', 'nrm_enquiry_handle' );
