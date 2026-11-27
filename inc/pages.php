@@ -104,6 +104,19 @@ add_shortcode( 'nrm_enquiry', function () {
 	return ob_get_clean();
 } );
 
+/** The title-tag field is editable through the REST API too (1.7.1), for the pages workflow. */
+add_action( 'init', function () {
+	register_post_meta( 'page', 'nrm_title_tag', array(
+		'type'              => 'string',
+		'single'            => true,
+		'show_in_rest'      => true,
+		'sanitize_callback' => 'sanitize_text_field',
+		'auth_callback'     => static function () {
+			return current_user_can( 'edit_pages' );
+		},
+	) );
+} );
+
 /**
  * Per-page title tag: a page with an "nrm_title_tag" custom field uses it as the whole
  * title (the field holds the full tag, ": Now Regional Media" included), so a page's
